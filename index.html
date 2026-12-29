@@ -2,191 +2,311 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d16">
-  <title>PHANTOM 2.0</title>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #090d16;
-      color: #edf2ff;
-      font-family: Tahoma, sans-serif;
-      padding: 22px;
-    }
-
-    .app {
-      max-width: 650px;
-      margin: auto;
-    }
-
-    header {
-      padding: 20px 0;
-      border-bottom: 1px solid #273044;
-    }
-
-    h1 {
-      font-size: 27px;
-      letter-spacing: 2px;
-      margin: 0;
-    }
-
-    .subtitle {
-      color: #8995aa;
-      font-size: 12px;
-      margin-top: 9px;
-    }
-
-    nav {
-      display: flex;
-      gap: 8px;
-      margin: 22px 0;
-    }
-
-    nav button {
-      flex: 1;
-      padding: 12px 5px;
-      background: #151d2b;
-      color: #b8c5d9;
-      border: 1px solid #29364b;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    nav button.active {
-      background: #243d66;
-      color: white;
-      border-color: #527fc1;
-    }
-
-    .panel {
-      background: #111927;
-      border: 1px solid #26344a;
-      border-radius: 13px;
-      padding: 19px;
-      min-height: 260px;
-    }
-
-    h2 {
-      font-size: 18px;
-      margin-top: 0;
-    }
-
-    p {
-      color: #a7b3c6;
-      line-height: 1.9;
-      font-size: 13px;
-    }
-
-    textarea, input {
-      width: 100%;
-      background: #090f1b;
-      border: 1px solid #34445c;
-      color: white;
-      padding: 13px;
-      border-radius: 8px;
-      margin: 9px 0;
-      font-family: inherit;
-      font-size: 14px;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .action {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 8px;
-      background: #315d9d;
-      color: white;
-      font-size: 14px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .notice {
-      background: #292313;
-      border: 1px solid #62502a;
-      color: #e8ca85;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.8;
-      margin-top: 18px;
-    }
-
-    footer {
-      text-align: center;
-      color: #647188;
-      font-size: 11px;
-      margin-top: 25px;
-    }
-
-    [hidden] { display: none !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>PHANTOM 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#090d16;color:#edf2ff;font-family:Tahoma,sans-serif}
+.app{max-width:650px;margin:auto}
+header{padding:18px 0;border-bottom:1px solid #293449}
+h1{letter-spacing:2px}
+.sub{color:#8995aa;font-size:12px}
+nav{display:flex;gap:8px;margin:20px 0}
+button{cursor:pointer;font-family:inherit}
+nav button,.action{padding:12px;border:1px solid #34445c;border-radius:8px;background:#182235;color:white}
+nav button{flex:1}
+nav button.active,.action{background:#315d9d}
+.panel{background:#111927;border:1px solid #29394e;border-radius:12px;padding:18px}
+h2{font-size:18px}
+p{font-size:13px;line-height:1.9;color:#a7b3c6}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#090f1b;color:white;border:1px solid #34445c;border-radius:8px;font-family:inherit}
+textarea{min-height:110px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.action{width:100%;margin-top:10px}
+.result{padding:12px;background:#0b1422;border:1px solid #34445c;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+.notice{margin-top:16px;padding:12px;background:#292313;border:1px solid #62502a;color:#e8ca85;border-radius:8px;font-size:12px;line-height:1.9}
+.good{color:#7ee0a1}
+.bad{color:#ff9999}
+[hidden]{display:none!important}
+</style>
 </head>
-
 <body>
-  <main class="app">
-    <header>
-      <h1>PHANTOM 2.0</h1>
-      <div class="subtitle">PRIVATE • SECURE • DECENTRALIZED</div>
-    </header>
+<main class="app">
+<header>
+<h1>PHANTOM 2.0</h1>
+<div class="sub">PRIVATE • SECURE • DECENTRALIZED</div>
+</header>
 
-    <nav>
-      <button class="active" data-tab="messages">پیام‌ها</button>
-      <button data-tab="contacts">مخاطبین</button>
-      <button data-tab="identity">هویت من</button>
-    </nav>
+<nav>
+<button class="active" data-tab="identity">هویت من</button>
+<button data-tab="messages">پیام‌ها</button>
+<button data-tab="contacts">مخاطبین</button>
+</nav>
 
-    <section class="panel" id="messages">
-      <h2>پیام امن</h2>
-      <p>متن پیام را برای آماده‌سازی وارد کن.</p>
-      <textarea placeholder="پیام خود را بنویس..." disabled></textarea>
-      <button class="action" disabled>رمزگذاری پیام</button>
-      <p>قابلیت رمزگذاری در مرحله بعد اضافه می‌شود.</p>
-    </section>
+<section class="panel" id="identity">
+<h2>هویت رمزنگاری</h2>
+<p>برای ساخت هویت، یک رمز محلی انتخاب کن. این رمز فقط برای محافظت از کلید خصوصی روی همین دستگاه است.</p>
 
-    <section class="panel" id="contacts" hidden>
-      <h2>مخاطبین</h2>
-      <p>در این قسمت می‌توانی هویت عمومی دوستانت را اضافه کنی.</p>
-      <input placeholder="کارت عمومی مخاطب" disabled>
-      <button class="action" disabled>افزودن مخاطب</button>
-    </section>
+<div id="createBox">
+<input id="newPassword" type="password" placeholder="رمز محلی (حداقل ۱۲ نویسه)">
+<input id="confirmPassword" type="password" placeholder="تکرار رمز">
+<button class="action" id="createBtn">ساخت هویت جدید</button>
+</div>
 
-    <section class="panel" id="identity" hidden>
-      <h2>هویت من</h2>
-      <p>هویت رمزنگاری‌شده شما پس از پیاده‌سازی بخش امنیتی ساخته می‌شود.</p>
-      <button class="action" disabled>ساخت هویت</button>
-    </section>
+<div id="unlockBox" hidden>
+<p>یک هویت روی این دستگاه ذخیره شده است. برای بازکردن آن رمز محلی را وارد کن.</p>
+<input id="unlockPassword" type="password" placeholder="رمز محلی">
+<button class="action" id="unlockBtn">بازکردن هویت</button>
+</div>
 
-    <div class="notice">
-      نسخه آزمایشی رابط کاربری است. هنوز هیچ پیام یا هویتی
-      رمزنگاری یا ذخیره نمی‌شود.
-    </div>
+<div id="identityResult" hidden>
+<p class="good">هویت شما آماده است.</p>
+<p>اثر انگشت عمومی:</p>
+<div class="result" id="fingerprint" dir="ltr"></div>
+<p>کارت عمومی شما (این کارت را می‌توانی برای مخاطب بفرستی):</p>
+<textarea id="publicCard" readonly></textarea>
+<button class="action" id="copyCard">کپی کارت عمومی</button>
+</div>
 
-    <footer>PHANTOM PROJECT • VERSION 2.0</footer>
-  </main>
+<div id="status" role="status"></div>
+</section>
 
-  <script>
-    const buttons = document.querySelectorAll("[data-tab]");
+<section class="panel" id="messages" hidden>
+<h2>پیام‌ها</h2>
+<p>بخش رمزگذاری و رمزگشایی در مرحله بعد ساخته می‌شود.</p>
+</section>
 
-    buttons.forEach(button => {
-      button.addEventListener("click", () => {
-        buttons.forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
+<section class="panel" id="contacts" hidden>
+<h2>مخاطبین</h2>
+<p>در این قسمت کارت عمومی دوستانت را اضافه خواهیم کرد.</p>
+</section>
 
-        document.querySelectorAll(".panel").forEach(panel => {
-          panel.hidden = panel.id !== button.dataset.tab;
-        });
-      });
+<div class="notice">
+کلید خصوصی روی دستگاه باقی می‌ماند و در این نسخه با رمز محلی رمزگذاری می‌شود.
+کارت عمومی محرمانه نیست. رمز محلی و اطلاعات خصوصی را برای کسی نفرست.
+</div>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const encoder = new TextEncoder();
+const STORAGE_KEY = "phantom_identity_v1";
+const AAD = encoder.encode("PHANTOM-IDENTITY-V1");
+
+let unlockedPrivateKeys = null;
+
+function bytesToBase64(bytes) {
+  let binary = "";
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  return btoa(binary);
+}
+
+function base64ToBytes(value) {
+  return Uint8Array.from(atob(value), c => c.charCodeAt(0));
+}
+
+function base64url(bytes) {
+  return bytesToBase64(bytes)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function showStatus(message, good=false) {
+  $("status").textContent = message;
+  $("status").className = good ? "good" : "bad";
+}
+
+async function deriveStorageKey(password, salt) {
+  const material = await crypto.subtle.importKey(
+    "raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]
+  );
+
+  return crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: 310000,
+      hash: "SHA-256"
+    },
+    material,
+    {name:"AES-GCM", length:256},
+    false,
+    ["encrypt","decrypt"]
+  );
+}
+
+async function fingerprintOf(publicData) {
+  const bytes = encoder.encode(JSON.stringify(publicData));
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  const hex = Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2,"0")).join("");
+  return hex.match(/.{1,4}/g).join(" ").toUpperCase();
+}
+
+async function createIdentity() {
+  try {
+    if (!crypto.subtle) throw new Error("مرورگر از Web Crypto پشتیبانی نمی‌کند.");
+
+    const password = $("newPassword").value;
+    const confirm = $("confirmPassword").value;
+
+    if (password.length < 12)
+      throw new Error("رمز باید حداقل ۱۲ نویسه داشته باشد.");
+
+    if (password !== confirm)
+      throw new Error("دو رمز یکسان نیستند.");
+
+    if (localStorage.getItem(STORAGE_KEY))
+      throw new Error("از قبل هویتی ذخیره شده است.");
+
+    showStatus("در حال ساخت کلیدها...");
+
+    const encryptionPair = await crypto.subtle.generateKey(
+      {
+        name:"RSA-OAEP",
+        modulusLength:3072,
+        publicExponent:new Uint8Array([1,0,1]),
+        hash:"SHA-256"
+      },
+      true,
+      ["encrypt","decrypt"]
+    );
+
+    const signingPair = await crypto.subtle.generateKey(
+      {name:"ECDSA", namedCurve:"P-256"},
+      true,
+      ["sign","verify"]
+    );
+
+    const publicData = {
+      version:1,
+      encryption:await crypto.subtle.exportKey("jwk",encryptionPair.publicKey),
+      signing:await crypto.subtle.exportKey("jwk",signingPair.publicKey)
+    };
+
+    const privateData = {
+      encryption:await crypto.subtle.exportKey("jwk",encryptionPair.privateKey),
+      signing:await crypto.subtle.exportKey("jwk",signingPair.privateKey)
+    };
+
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const storageKey = await deriveStorageKey(password,salt);
+
+    const encrypted = await crypto.subtle.encrypt(
+      {name:"AES-GCM",iv,additionalData:AAD},
+      storageKey,
+      encoder.encode(JSON.stringify(privateData))
+    );
+
+    const saved = {
+      version:1,
+      publicData,
+      salt:bytesToBase64(salt),
+      iv:bytesToBase64(iv),
+      encrypted:bytesToBase64(new Uint8Array(encrypted))
+    };
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+    unlockedPrivateKeys = privateData;
+
+    await displayIdentity(publicData);
+    $("createBox").hidden = true;
+    showStatus("هویت با موفقیت ساخته شد.",true);
+
+  } catch(error) {
+    showStatus(error.message || "ساخت هویت ناموفق بود.");
+  }
+}
+
+async function unlockIdentity() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved) throw new Error("هویتی پیدا نشد.");
+
+    const password = $("unlockPassword").value;
+    if (!password) throw new Error("رمز محلی را وارد کن.");
+
+    const storageKey = await deriveStorageKey(
+      password,base64ToBytes(saved.salt)
+    );
+
+    const decrypted = await crypto.subtle.decrypt(
+      {
+        name:"AES-GCM",
+        iv:base64ToBytes(saved.iv),
+        additionalData:AAD
+      },
+      storageKey,
+      base64ToBytes(saved.encrypted)
+    );
+
+    unlockedPrivateKeys = JSON.parse(
+      new TextDecoder().decode(decrypted)
+    );
+
+    await displayIdentity(saved.publicData);
+    $("unlockBox").hidden = true;
+    showStatus("هویت با موفقیت باز شد.",true);
+
+  } catch(error) {
+    unlockedPrivateKeys = null;
+    showStatus("رمز اشتباه است یا اطلاعات ذخیره‌شده معتبر نیست.");
+  }
+}
+
+async function displayIdentity(publicData) {
+  const card = {
+    format:"PHANTOM2-WEB-CARD",
+    ...publicData
+  };
+
+  const cardText = "PHANTOM2-WEB-CARD:" +
+    base64url(encoder.encode(JSON.stringify(card)));
+
+  $("fingerprint").textContent =
+    await fingerprintOf(publicData);
+
+  $("publicCard").value = cardText;
+  $("identityResult").hidden = false;
+}
+
+$("createBtn").addEventListener("click",createIdentity);
+$("unlockBtn").addEventListener("click",unlockIdentity);
+
+$("copyCard").addEventListener("click",async()=>{
+  try {
+    await navigator.clipboard.writeText($("publicCard").value);
+    showStatus("کارت عمومی کپی شد.",true);
+  } catch {
+    $("publicCard").select();
+    showStatus("متن کارت را به‌صورت دستی کپی کن.");
+  }
+});
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+
+    document.querySelectorAll(".panel").forEach(panel=>{
+      panel.hidden = panel.id !== button.dataset.tab;
     });
-  </script>
+  });
+});
+
+try {
+  if (localStorage.getItem(STORAGE_KEY)) {
+    $("createBox").hidden = true;
+    $("unlockBox").hidden = false;
+  }
+} catch {
+  showStatus("ذخیره‌سازی مرورگر در دسترس نیست.");
+}
+</script>
 </body>
 </html>
