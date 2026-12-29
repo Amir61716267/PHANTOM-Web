@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d16">
+  <title>PHANTOM 2.0</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #090d16;
+      color: #edf2ff;
+      font-family: Tahoma, sans-serif;
+      padding: 22px;
+    }
+
+    .app {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #273044;
+    }
+
+    h1 {
+      font-size: 27px;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: #8995aa;
+      font-size: 12px;
+      margin-top: 9px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin: 22px 0;
+    }
+
+    nav button {
+      flex: 1;
+      padding: 12px 5px;
+      background: #151d2b;
+      color: #b8c5d9;
+      border: 1px solid #29364b;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: #243d66;
+      color: white;
+      border-color: #527fc1;
+    }
+
+    .panel {
+      background: #111927;
+      border: 1px solid #26344a;
+      border-radius: 13px;
+      padding: 19px;
+      min-height: 260px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    p {
+      color: #a7b3c6;
+      line-height: 1.9;
+      font-size: 13px;
+    }
+
+    textarea, input {
+      width: 100%;
+      background: #090f1b;
+      border: 1px solid #34445c;
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      margin: 9px 0;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .action {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 8px;
+      background: #315d9d;
+      color: white;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .notice {
+      background: #292313;
+      border: 1px solid #62502a;
+      color: #e8ca85;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      color: #647188;
+      font-size: 11px;
+      margin-top: 25px;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <h1>PHANTOM 2.0</h1>
+      <div class="subtitle">PRIVATE • SECURE • DECENTRALIZED</div>
+    </header>
+
+    <nav>
+      <button class="active" data-tab="messages">پیام‌ها</button>
+      <button data-tab="contacts">مخاطبین</button>
+      <button data-tab="identity">هویت من</button>
+    </nav>
+
+    <section class="panel" id="messages">
+      <h2>پیام امن</h2>
+      <p>متن پیام را برای آماده‌سازی وارد کن.</p>
+      <textarea placeholder="پیام خود را بنویس..." disabled></textarea>
+      <button class="action" disabled>رمزگذاری پیام</button>
+      <p>قابلیت رمزگذاری در مرحله بعد اضافه می‌شود.</p>
+    </section>
+
+    <section class="panel" id="contacts" hidden>
+      <h2>مخاطبین</h2>
+      <p>در این قسمت می‌توانی هویت عمومی دوستانت را اضافه کنی.</p>
+      <input placeholder="کارت عمومی مخاطب" disabled>
+      <button class="action" disabled>افزودن مخاطب</button>
+    </section>
+
+    <section class="panel" id="identity" hidden>
+      <h2>هویت من</h2>
+      <p>هویت رمزنگاری‌شده شما پس از پیاده‌سازی بخش امنیتی ساخته می‌شود.</p>
+      <button class="action" disabled>ساخت هویت</button>
+    </section>
+
+    <div class="notice">
+      نسخه آزمایشی رابط کاربری است. هنوز هیچ پیام یا هویتی
+      رمزنگاری یا ذخیره نمی‌شود.
+    </div>
+
+    <footer>PHANTOM PROJECT • VERSION 2.0</footer>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-tab]");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        buttons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        document.querySelectorAll(".panel").forEach(panel => {
+          panel.hidden = panel.id !== button.dataset.tab;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
