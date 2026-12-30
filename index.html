@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d16">
-<meta name="google-site-verification" content="N-1MGN5ySqBqxRkwOXtNCwaaYX2vvg7hyj3TND7DZ_c" />
-<title>PHANTOM 2.0</title>
+<meta name="google-site-verification" content="N-1MGN5ySqBqxRkwOXtNCwaaYX2vvg7hyj3TND7DZ_c">
+<title>PHANTOM 2.0 — Local Prototype</title>
 
 <style>
 *{box-sizing:border-box}
@@ -17,7 +17,7 @@ body{
 .app{max-width:650px;margin:auto}
 header{padding:18px 0;border-bottom:1px solid #293449}
 h1{letter-spacing:2px}
-.sub{color:#8995aa;font-size:12px}
+.sub{color:#a7b3c6;font-size:12px}
 nav{display:flex;gap:8px;margin:20px 0}
 button{cursor:pointer;font-family:inherit}
 nav button,.action{
@@ -49,9 +49,16 @@ textarea{
  margin-top:12px;overflow-wrap:anywhere
 }
 .notice{
- margin-top:16px;padding:12px;background:#292313;
- border:1px solid #62502a;color:#e8ca85;
- border-radius:8px;font-size:12px;line-height:1.9
+ margin-top:16px;padding:14px;
+ background:#292313;border:1px solid #62502a;
+ color:#e8ca85;border-radius:8px;
+ font-size:12px;line-height:2
+}
+.prototype-notice{
+ margin:16px 0;padding:14px;
+ background:#172235;border:1px solid #526783;
+ color:#edf2ff;border-radius:10px;
+ font-size:13px;line-height:2
 }
 .good{color:#7ee0a1}
 .bad{color:#ff9999}
@@ -64,8 +71,20 @@ textarea{
 
 <header>
 <h1>PHANTOM 2.0</h1>
-<div class="sub">PRIVATE • SECURE • DECENTRALIZED</div>
+<div class="sub">LOCAL EXPERIMENTAL PROTOTYPE</div>
 </header>
+
+<section class="prototype-notice" role="note">
+<strong>اطلاعیه مهم درباره PHANTOM</strong>
+<br>
+این وب‌سایت یک نمونهٔ آزمایشی محلی است و سرویس ورود به حساب کاربری نیست.
+<br>
+رمزی که در این صفحه وارد می‌کنید فقط برای آزمایش محافظت از داده‌های محلی همین مرورگر استفاده می‌شود.
+<br>
+از رمز واقعی، رمز ایمیل یا رمز حساب‌های دیگر استفاده نکنید.
+<br>
+این نسخه قابلیت ارسال و دریافت پیام ندارد، ممیزی امنیتی نشده و برای اطلاعات محرمانه مناسب نیست.
+</section>
 
 <nav>
 <button class="active" data-tab="identity">هویت من</button>
@@ -73,33 +92,40 @@ textarea{
 <button data-tab="contacts">مخاطبین</button>
 </nav>
 
-<!-- IDENTITY -->
 <section class="panel" id="identity">
 
-<h2>هویت رمزنگاری</h2>
+<h2>ساخت هویت آزمایشی</h2>
 
 <p>
-برای ساخت هویت، یک رمز محلی انتخاب کن.
-این رمز فقط برای محافظت از کلید خصوصی روی همین دستگاه است.
+برای ساخت هویت آزمایشی، یک رمز مخصوص همین نمونه انتخاب کن.
+این رمز برای محافظت از کلید خصوصی در فضای ذخیره‌سازی مرورگر همین دستگاه استفاده می‌شود.
 </p>
 
 <div id="createBox">
+
 <input id="newPassword" type="password"
-placeholder="رمز محلی (حداقل ۱۲ نویسه)">
+autocomplete="new-password"
+placeholder="رمز آزمایشی مخصوص این نمونه (حداقل ۱۲ نویسه)"
+aria-label="رمز آزمایشی">
 
 <input id="confirmPassword" type="password"
-placeholder="تکرار رمز">
+autocomplete="new-password"
+placeholder="تکرار رمز آزمایشی"
+aria-label="تکرار رمز آزمایشی">
 
 <button class="action" id="createBtn">
-ساخت هویت جدید
+ساخت هویت آزمایشی
 </button>
 </div>
 
 <div id="unlockBox" hidden>
-<p>برای بازکردن هویت، رمز محلی را وارد کن.</p>
+
+<p>برای بازکردن هویت آزمایشی، رمز مخصوص همین نمونه را وارد کن.</p>
 
 <input id="unlockPassword" type="password"
-placeholder="رمز محلی">
+autocomplete="current-password"
+placeholder="رمز آزمایشی همین دستگاه"
+aria-label="رمز آزمایشی">
 
 <button class="action" id="unlockBtn">
 بازکردن هویت
@@ -108,7 +134,7 @@ placeholder="رمز محلی">
 
 <div id="identityResult" hidden>
 
-<p class="good">هویت شما آماده است.</p>
+<p class="good">هویت آزمایشی شما آماده است.</p>
 
 <p>اثر انگشت عمومی:</p>
 <div class="result" id="fingerprint" dir="ltr"></div>
@@ -125,21 +151,20 @@ placeholder="رمز محلی">
 <div id="status" role="status"></div>
 </section>
 
-<!-- MESSAGES -->
 <section class="panel" id="messages" hidden>
 <h2>پیام‌ها</h2>
 <p>
-بخش رمزگذاری و رمزگشایی پیام در مرحله بعد اضافه خواهد شد.
+این بخش در نسخه فعلی فقط نمایشی است.
+قابلیت ارسال، دریافت یا رمزگذاری پیام هنوز پیاده‌سازی نشده است.
 </p>
 </section>
 
-<!-- CONTACTS -->
 <section class="panel" id="contacts" hidden>
 
-<h2>افزودن مخاطب</h2>
+<h2>افزودن مخاطب آزمایشی</h2>
 
 <p>
-کارت عمومی دوستت را اینجا وارد کن.
+کارت عمومی مخاطب را اینجا وارد کن.
 </p>
 
 <textarea id="contactCard"
@@ -157,7 +182,7 @@ placeholder="PHANTOM2-WEB-CARD:..."></textarea>
 
 <p>
 اثر انگشت را از یک راه مستقل، مثلاً تماس صوتی،
-با دوستت مقایسه کن.
+با مخاطب مقایسه کن.
 </p>
 
 <input id="verifiedFingerprint"
@@ -178,9 +203,11 @@ dir="ltr">
 </section>
 
 <div class="notice">
-این نسخه آزمایشی است و هنوز ارتباط رمزنگاری‌شده پیام‌ها
-پیاده‌سازی نشده است. اطلاعات محرمانه و کلید خصوصی را
-برای دیگران ارسال نکن.
+<strong>محدودیت‌های امنیتی:</strong>
+<br>
+این پروژه یک نمونهٔ اولیه است و پروتکل پیام‌رسانی امن و ممیزی امنیتی مستقل ندارد.
+کلید خصوصی و اطلاعات محرمانه را برای دیگران ارسال نکن.
+برای آزمایش از رمزهای اختصاصی و غیرواقعی استفاده کن.
 </div>
 
 </main>
@@ -363,7 +390,7 @@ async function createIdentity() {
 
   $("createBox").hidden = true;
 
-  showStatus("هویت با موفقیت ساخته شد.",true);
+  showStatus("هویت آزمایشی ساخته شد.",true);
 
  } catch(error) {
   showStatus(error.message || "ساخت هویت ناموفق بود.");
@@ -384,7 +411,7 @@ async function unlockIdentity() {
   const password = $("unlockPassword").value;
 
   if(!password)
-   throw new Error("رمز محلی را وارد کن.");
+   throw new Error("رمز آزمایشی را وارد کن.");
 
   const storageKey = await deriveStorageKey(
    password,
@@ -409,7 +436,7 @@ async function unlockIdentity() {
 
   $("unlockBox").hidden = true;
 
-  showStatus("هویت با موفقیت باز شد.",true);
+  showStatus("هویت آزمایشی باز شد.",true);
 
  } catch(error) {
 
@@ -502,9 +529,7 @@ async function previewContact() {
   };
 
   $("contactFingerprint").textContent = fingerprint;
-
   $("verifiedFingerprint").value = "";
-
   $("contactPreview").hidden = false;
 
   $("contactStatus").textContent =
@@ -513,7 +538,6 @@ async function previewContact() {
  } catch(error) {
 
   pendingContact = null;
-
   $("contactPreview").hidden = true;
 
   $("contactStatus").textContent =
@@ -589,7 +613,6 @@ function saveContact() {
 function renderContacts() {
 
  const list = $("contactList");
-
  list.replaceChildren();
 
  getContacts().forEach((contact,index)=>{
@@ -631,7 +654,6 @@ $("copyCard").addEventListener(
   } catch {
 
    $("publicCard").select();
-
    showStatus("متن کارت را دستی کپی کن.");
   }
  }
