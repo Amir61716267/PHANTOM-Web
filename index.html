@@ -6,20 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d16">
 <meta name="google-site-verification" content="N-1MGN5ySqBqxRkwOXtNCwaaYX2vvg7hyj3TND7DZ_c">
-<title>PHANTOM 2.0 — Local Prototype</title>
+<title>PHANTOM 3.0</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;background:#090d16;
+ margin:0;padding:18px;background:#090d16;
  color:#edf2ff;font-family:Tahoma,sans-serif
 }
-.app{max-width:650px;margin:auto}
+.app{max-width:680px;margin:auto}
 header{padding:18px 0;border-bottom:1px solid #293449}
-h1{letter-spacing:2px}
+h1{letter-spacing:2px;margin:0 0 8px}
+h2{font-size:18px}
 .sub{color:#a7b3c6;font-size:12px}
 nav{display:flex;gap:8px;margin:20px 0}
-button{cursor:pointer;font-family:inherit}
+button{
+ cursor:pointer;font-family:inherit
+}
 nav button,.action{
  padding:12px;border:1px solid #34445c;
  border-radius:8px;background:#182235;color:white
@@ -30,8 +33,7 @@ nav button.active,.action{background:#315d9d}
  background:#111927;border:1px solid #29394e;
  border-radius:12px;padding:18px
 }
-h2{font-size:18px}
-p{font-size:13px;line-height:1.9;color:#a7b3c6}
+p{font-size:13px;line-height:2;color:#a7b3c6}
 input,textarea{
  width:100%;padding:12px;margin:8px 0;
  background:#090f1b;color:white;
@@ -39,14 +41,15 @@ input,textarea{
  font-family:inherit
 }
 textarea{
- min-height:110px;direction:ltr;
+ min-height:125px;direction:ltr;
  text-align:left;overflow-wrap:anywhere
 }
 .action{width:100%;margin-top:10px}
 .result{
  padding:12px;background:#0b1422;
  border:1px solid #34445c;border-radius:8px;
- margin-top:12px;overflow-wrap:anywhere
+ margin-top:12px;overflow-wrap:anywhere;
+ white-space:pre-wrap
 }
 .notice{
  margin-top:16px;padding:14px;
@@ -54,14 +57,15 @@ textarea{
  color:#e8ca85;border-radius:8px;
  font-size:12px;line-height:2
 }
-.prototype-notice{
- margin:16px 0;padding:14px;
- background:#172235;border:1px solid #526783;
- color:#edf2ff;border-radius:10px;
- font-size:13px;line-height:2
+.info{
+ margin:12px 0;padding:12px;
+ background:#172235;border:1px solid #34445c;
+ border-radius:8px;font-size:12px;line-height:2;
+ color:#c6d5eb
 }
 .good{color:#7ee0a1}
 .bad{color:#ff9999}
+.small{font-size:11px;color:#91a1b8}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -70,144 +74,147 @@ textarea{
 <main class="app">
 
 <header>
-<h1>PHANTOM 2.0</h1>
-<div class="sub">LOCAL EXPERIMENTAL PROTOTYPE</div>
+<h1>PHANTOM 3.0</h1>
+<div class="sub">PRIVATE TEXT ENCRYPTION</div>
 </header>
 
-<section class="prototype-notice" role="note">
-<strong>اطلاعیه مهم درباره PHANTOM</strong>
-<br>
-این وب‌سایت یک نمونهٔ آزمایشی محلی است و سرویس ورود به حساب کاربری نیست.
-<br>
-رمزی که در این صفحه وارد می‌کنید فقط برای آزمایش محافظت از داده‌های محلی همین مرورگر استفاده می‌شود.
-<br>
-از رمز واقعی، رمز ایمیل یا رمز حساب‌های دیگر استفاده نکنید.
-<br>
-این نسخه قابلیت ارسال و دریافت پیام ندارد، ممیزی امنیتی نشده و برای اطلاعات محرمانه مناسب نیست.
-</section>
-
 <nav>
-<button class="active" data-tab="identity">هویت من</button>
-<button data-tab="messages">پیام‌ها</button>
-<button data-tab="contacts">مخاطبین</button>
+<button class="active" data-tab="encrypt">رمزگذاری متن</button>
+<button data-tab="decrypt">رمزگشایی پیام</button>
 </nav>
 
-<section class="panel" id="identity">
+<!-- ENCRYPTION -->
+<section class="panel" id="encrypt">
 
-<h2>ساخت هویت آزمایشی</h2>
-
+<h2>رمزگذاری متن</h2>
 <p>
-برای ساخت هویت آزمایشی، یک رمز مخصوص همین نمونه انتخاب کن.
-این رمز برای محافظت از کلید خصوصی در فضای ذخیره‌سازی مرورگر همین دستگاه استفاده می‌شود.
+متن موردنظر را وارد کن و کارت عمومی شخص دریافت‌کننده را قرار بده.
+خروجی را می‌توانی کپی کنی و از راه دیگری برای او بفرستی.
 </p>
+
+<label>متن اصلی</label>
+<textarea id="plainText" dir="auto"
+placeholder="متن خود را اینجا وارد کن..."></textarea>
+
+<label>کارت عمومی دریافت‌کننده</label>
+<textarea id="recipientCard" dir="ltr"
+placeholder="PHANTOM3-WEB-CARD:..."></textarea>
+
+<button class="action" id="encryptBtn">
+رمزگذاری متن
+</button>
+
+<div id="encryptStatus" role="status"></div>
+
+<div id="encryptedResult" hidden>
+<p class="good">پیام با موفقیت رمزگذاری شد.</p>
+<textarea id="cipherOutput" readonly></textarea>
+<button class="action" id="copyCipher">
+کپی پیام رمزگذاری‌شده
+</button>
+</div>
+
+</section>
+
+<!-- DECRYPTION -->
+<section class="panel" id="decrypt" hidden>
+
+<h2>رمزگشایی پیام</h2>
+
+<div class="info">
+برای دریافت پیام، ابتدا باید هویت خودت را بسازی.
+کارت عمومی را برای دیگران بفرست؛ کلید خصوصی را به هیچ‌کس نده.
+</div>
 
 <div id="createBox">
 
+<h2>ساخت هویت</h2>
+<p>
+یک رمز اختصاصی برای محافظت از کلید خصوصی روی همین مرورگر انتخاب کن.
+این رمز را با رمز حساب‌های دیگر یکسان نگذار.
+</p>
+
 <input id="newPassword" type="password"
 autocomplete="new-password"
-placeholder="رمز آزمایشی مخصوص این نمونه (حداقل ۱۲ نویسه)"
-aria-label="رمز آزمایشی">
+placeholder="رمز اختصاصی (حداقل ۱۲ نویسه)">
 
 <input id="confirmPassword" type="password"
 autocomplete="new-password"
-placeholder="تکرار رمز آزمایشی"
-aria-label="تکرار رمز آزمایشی">
+placeholder="تکرار رمز">
 
 <button class="action" id="createBtn">
-ساخت هویت آزمایشی
+ساخت هویت و کلیدها
 </button>
+
 </div>
 
 <div id="unlockBox" hidden>
 
-<p>برای بازکردن هویت آزمایشی، رمز مخصوص همین نمونه را وارد کن.</p>
+<h2>بازکردن هویت</h2>
+<p>برای استفاده از کلید خصوصی، رمز اختصاصی خودت را وارد کن.</p>
 
 <input id="unlockPassword" type="password"
 autocomplete="current-password"
-placeholder="رمز آزمایشی همین دستگاه"
-aria-label="رمز آزمایشی">
+placeholder="رمز اختصاصی هویت">
 
 <button class="action" id="unlockBtn">
-بازکردن هویت
+بازکردن کلید خصوصی
 </button>
+
 </div>
 
-<div id="identityResult" hidden>
+<div id="identityBox" hidden>
 
-<p class="good">هویت آزمایشی شما آماده است.</p>
+<p class="good">هویت آماده است.</p>
 
-<p>اثر انگشت عمومی:</p>
-<div class="result" id="fingerprint" dir="ltr"></div>
-
-<p>کارت عمومی شما:</p>
+<p>کارت عمومی تو:</p>
 <textarea id="publicCard" readonly></textarea>
 
 <button class="action" id="copyCard">
 کپی کارت عمومی
 </button>
 
-</div>
-
-<div id="status" role="status"></div>
-</section>
-
-<section class="panel" id="messages" hidden>
-<h2>پیام‌ها</h2>
-<p>
-این بخش در نسخه فعلی فقط نمایشی است.
-قابلیت ارسال، دریافت یا رمزگذاری پیام هنوز پیاده‌سازی نشده است.
+<p class="small">
+این کارت برای رمزگذاری پیام‌هایی است که دیگران برای تو می‌فرستند.
+آن را می‌توانی در اختیار فرستنده قرار بدهی.
 </p>
-</section>
-
-<section class="panel" id="contacts" hidden>
-
-<h2>افزودن مخاطب آزمایشی</h2>
-
-<p>
-کارت عمومی مخاطب را اینجا وارد کن.
-</p>
-
-<textarea id="contactCard"
-placeholder="PHANTOM2-WEB-CARD:..."></textarea>
-
-<button class="action" id="previewContact">
-بررسی کارت
-</button>
-
-<div id="contactPreview" hidden>
-
-<p>اثر انگشت مخاطب:</p>
-
-<div class="result" id="contactFingerprint" dir="ltr"></div>
-
-<p>
-اثر انگشت را از یک راه مستقل، مثلاً تماس صوتی،
-با مخاطب مقایسه کن.
-</p>
-
-<input id="verifiedFingerprint"
-placeholder="اثر انگشت تأییدشده را وارد کن"
-dir="ltr">
-
-<button class="action" id="saveContact">
-تأیید و ذخیره مخاطب
-</button>
 
 </div>
 
-<div id="contactStatus" role="status"></div>
+<div id="identityStatus" role="status"></div>
 
-<h2>مخاطبین ذخیره‌شده</h2>
-<div id="contactList"></div>
+<hr style="border-color:#293449;margin:22px 0">
+
+<h2>ورودی پیام رمزگذاری‌شده</h2>
+<p>
+پیام دریافتی را در کادر زیر قرار بده.
+</p>
+
+<textarea id="cipherInput" dir="ltr"
+placeholder="PHANTOM3:..."></textarea>
+
+<button class="action" id="decryptBtn">
+رمزگشایی پیام
+</button>
+
+<div id="decryptStatus" role="status"></div>
+
+<div id="decryptedResult" hidden>
+<p class="good">پیام رمزگشایی شد.</p>
+<div class="result" id="plainOutput" dir="auto"></div>
+<button class="action" id="copyPlain">
+کپی متن اصلی
+</button>
+</div>
 
 </section>
 
 <div class="notice">
-<strong>محدودیت‌های امنیتی:</strong>
-<br>
-این پروژه یک نمونهٔ اولیه است و پروتکل پیام‌رسانی امن و ممیزی امنیتی مستقل ندارد.
-کلید خصوصی و اطلاعات محرمانه را برای دیگران ارسال نکن.
-برای آزمایش از رمزهای اختصاصی و غیرواقعی استفاده کن.
+<strong>نکته امنیتی:</strong>
+این پروژه نمونه اولیه است و ممیزی امنیتی مستقل نشده است.
+اطلاعات محرمانه یا رمزهای واقعی را در آن وارد نکن.
+کلید خصوصی و رمز هویت را با دیگران به اشتراک نگذار.
+حذف داده‌های مرورگر ممکن است باعث از دست رفتن امکان رمزگشایی پیام‌های قبلی شود.
 </div>
 
 </main>
@@ -216,57 +223,49 @@ dir="ltr">
 "use strict";
 
 const $ = id => document.getElementById(id);
-const encoder = new TextEncoder();
+const enc = new TextEncoder();
+const dec = new TextDecoder();
 
-const STORAGE_KEY = "phantom_identity_v1";
-const CONTACT_KEY = "phantom_contacts_v1";
-const AAD = encoder.encode("PHANTOM-IDENTITY-V1");
+const IDENTITY_KEY = "phantom3_identity";
+const MESSAGE_AAD = enc.encode("PHANTOM-MESSAGE-V1");
+const STORAGE_AAD = enc.encode("PHANTOM-PRIVATE-KEY-V1");
 
-let unlockedPrivateKeys = null;
-let pendingContact = null;
+let privateKey = null;
 
-function bytesToBase64(bytes) {
- let binary = "";
- bytes.forEach(b => binary += String.fromCharCode(b));
- return btoa(binary);
+function toB64(bytes){
+ let s="";
+ for(const b of bytes) s+=String.fromCharCode(b);
+ return btoa(s);
 }
 
-function base64ToBytes(value) {
- return Uint8Array.from(
-  atob(value),
-  c => c.charCodeAt(0)
- );
+function fromB64(s){
+ return Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 }
 
-function base64url(bytes) {
- return bytesToBase64(bytes)
-  .replace(/\+/g,"-")
-  .replace(/\//g,"_")
-  .replace(/=+$/g,"");
+function toB64Url(bytes){
+ return toB64(bytes)
+ .replace(/\+/g,"-")
+ .replace(/\//g,"_")
+ .replace(/=+$/g,"");
 }
 
-function decodeBase64Url(value) {
- let s = value.replace(/-/g,"+").replace(/_/g,"/");
- s += "=".repeat((4-s.length%4)%4);
+function fromB64Url(s){
+ if(typeof s!=="string" || s.length>2000000)
+  throw new Error("داده ورودی معتبر نیست.");
 
- return new Uint8Array(
-  atob(s).split("").map(c=>c.charCodeAt(0))
- );
+ s=s.replace(/-/g,"+").replace(/_/g,"/");
+ s+="=".repeat((4-s.length%4)%4);
+ return fromB64(s);
 }
 
-function showStatus(message,good=false) {
- $("status").textContent = message;
- $("status").className = good ? "good" : "bad";
+function status(id,message,ok=false){
+ $(id).textContent=message;
+ $(id).className=ok?"good":"bad";
 }
 
-async function deriveStorageKey(password,salt) {
-
- const material = await crypto.subtle.importKey(
-  "raw",
-  encoder.encode(password),
-  "PBKDF2",
-  false,
-  ["deriveKey"]
+async function deriveKey(password,salt){
+ const material=await crypto.subtle.importKey(
+  "raw",enc.encode(password),"PBKDF2",false,["deriveKey"]
  );
 
  return crypto.subtle.deriveKey(
@@ -283,44 +282,66 @@ async function deriveStorageKey(password,salt) {
  );
 }
 
-async function fingerprintOf(publicData) {
+function makeCard(publicJwk){
+ const data={
+  format:"PHANTOM3-WEB-CARD",
+  version:1,
+  encryption:publicJwk
+ };
 
- const bytes = encoder.encode(JSON.stringify(publicData));
-
- const hash = await crypto.subtle.digest(
-  "SHA-256",
-  bytes
- );
-
- const hex = Array.from(new Uint8Array(hash))
-  .map(b=>b.toString(16).padStart(2,"0"))
-  .join("");
-
- return hex.match(/.{1,4}/g).join(" ").toUpperCase();
+ return "PHANTOM3-WEB-CARD:"+
+  toB64Url(enc.encode(JSON.stringify(data)));
 }
 
-async function createIdentity() {
+async function readCard(text){
+ const prefix="PHANTOM3-WEB-CARD:";
 
- try {
+ if(!text.startsWith(prefix))
+  throw new Error("قالب کارت عمومی معتبر نیست.");
 
+ const data=JSON.parse(
+  dec.decode(fromB64Url(text.slice(prefix.length)))
+ );
+
+ if(
+  data.format!=="PHANTOM3-WEB-CARD" ||
+  data.version!==1 ||
+  !data.encryption
+ ){
+  throw new Error("اطلاعات کارت عمومی ناقص است.");
+ }
+
+ const key=await crypto.subtle.importKey(
+  "jwk",
+  data.encryption,
+  {name:"RSA-OAEP",hash:"SHA-256"},
+  false,
+  ["encrypt"]
+ );
+
+ return key;
+}
+
+async function createIdentity(){
+ try{
   if(!crypto.subtle)
    throw new Error("Web Crypto در این مرورگر در دسترس نیست.");
 
-  const password = $("newPassword").value;
-  const confirm = $("confirmPassword").value;
+  const password=$("newPassword").value;
+  const confirm=$("confirmPassword").value;
 
   if(password.length<12)
-   throw new Error("رمز باید حداقل ۱۲ نویسه داشته باشد.");
+   throw new Error("رمز باید حداقل ۱۲ نویسه باشد.");
 
   if(password!==confirm)
    throw new Error("دو رمز یکسان نیستند.");
 
-  if(localStorage.getItem(STORAGE_KEY))
-   throw new Error("از قبل هویتی ذخیره شده است.");
+  if(localStorage.getItem(IDENTITY_KEY))
+   throw new Error("هویت قبلاً ساخته شده است.");
 
-  showStatus("در حال ساخت کلیدها...");
+  status("identityStatus","در حال ساخت کلیدها...");
 
-  const encryptionPair = await crypto.subtle.generateKey(
+  const pair=await crypto.subtle.generateKey(
    {
     name:"RSA-OAEP",
     modulusLength:3072,
@@ -331,373 +352,295 @@ async function createIdentity() {
    ["encrypt","decrypt"]
   );
 
-  const signingPair = await crypto.subtle.generateKey(
-   {name:"ECDSA",namedCurve:"P-256"},
-   true,
-   ["sign","verify"]
+  const publicJwk=await crypto.subtle.exportKey(
+   "jwk",pair.publicKey
   );
 
-  const publicData = {
-   version:1,
-   encryption:await crypto.subtle.exportKey(
-    "jwk",encryptionPair.publicKey
-   ),
-   signing:await crypto.subtle.exportKey(
-    "jwk",signingPair.publicKey
-   )
-  };
+  const privateJwk=await crypto.subtle.exportKey(
+   "jwk",pair.privateKey
+  );
 
-  const privateData = {
-   encryption:await crypto.subtle.exportKey(
-    "jwk",encryptionPair.privateKey
-   ),
-   signing:await crypto.subtle.exportKey(
-    "jwk",signingPair.privateKey
-   )
-  };
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
 
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const storageKey=await deriveKey(password,salt);
 
-  const storageKey = await deriveStorageKey(password,salt);
-
-  const encrypted = await crypto.subtle.encrypt(
+  const encryptedPrivate=await crypto.subtle.encrypt(
    {
     name:"AES-GCM",
     iv,
-    additionalData:AAD
+    additionalData:STORAGE_AAD
    },
    storageKey,
-   encoder.encode(JSON.stringify(privateData))
+   enc.encode(JSON.stringify(privateJwk))
   );
 
-  const saved = {
+  const saved={
    version:1,
-   publicData,
-   salt:bytesToBase64(salt),
-   iv:bytesToBase64(iv),
-   encrypted:bytesToBase64(new Uint8Array(encrypted))
+   publicKey:publicJwk,
+   salt:toB64(salt),
+   iv:toB64(iv),
+   encryptedPrivate:toB64(new Uint8Array(encryptedPrivate))
   };
 
-  localStorage.setItem(
-   STORAGE_KEY,
-   JSON.stringify(saved)
-  );
+  localStorage.setItem(IDENTITY_KEY,JSON.stringify(saved));
 
-  unlockedPrivateKeys = privateData;
+  privateKey=pair.privateKey;
 
-  await displayIdentity(publicData);
+  showIdentity(publicJwk);
 
-  $("createBox").hidden = true;
+  $("createBox").hidden=true;
+  $("unlockBox").hidden=true;
 
-  showStatus("هویت آزمایشی ساخته شد.",true);
+  status("identityStatus","هویت ساخته شد.",true);
 
- } catch(error) {
-  showStatus(error.message || "ساخت هویت ناموفق بود.");
+ }catch(e){
+  status("identityStatus",e.message||"ساخت هویت ناموفق بود.");
  }
 }
 
-async function unlockIdentity() {
+async function unlockIdentity(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(IDENTITY_KEY));
 
- try {
+  if(!saved || saved.version!==1)
+   throw new Error("هویت ذخیره‌شده پیدا نشد.");
 
-  const saved = JSON.parse(
-   localStorage.getItem(STORAGE_KEY)
-  );
-
-  if(!saved)
-   throw new Error("هویتی پیدا نشد.");
-
-  const password = $("unlockPassword").value;
+  const password=$("unlockPassword").value;
 
   if(!password)
-   throw new Error("رمز آزمایشی را وارد کن.");
+   throw new Error("رمز را وارد کن.");
 
-  const storageKey = await deriveStorageKey(
+  status("identityStatus","در حال بازکردن کلید خصوصی...");
+
+  const storageKey=await deriveKey(
    password,
-   base64ToBytes(saved.salt)
+   fromB64(saved.salt)
   );
 
-  const decrypted = await crypto.subtle.decrypt(
+  const decrypted=await crypto.subtle.decrypt(
    {
     name:"AES-GCM",
-    iv:base64ToBytes(saved.iv),
-    additionalData:AAD
+    iv:fromB64(saved.iv),
+    additionalData:STORAGE_AAD
    },
    storageKey,
-   base64ToBytes(saved.encrypted)
+   fromB64(saved.encryptedPrivate)
   );
 
-  unlockedPrivateKeys = JSON.parse(
-   new TextDecoder().decode(decrypted)
+  const privateJwk=JSON.parse(dec.decode(decrypted));
+
+  privateKey=await crypto.subtle.importKey(
+   "jwk",
+   privateJwk,
+   {name:"RSA-OAEP",hash:"SHA-256"},
+   false,
+   ["decrypt"]
   );
 
-  await displayIdentity(saved.publicData);
+  showIdentity(saved.publicKey);
 
-  $("unlockBox").hidden = true;
+  $("createBox").hidden=true;
+  $("unlockBox").hidden=true;
 
-  showStatus("هویت آزمایشی باز شد.",true);
+  status("identityStatus","کلید خصوصی باز شد.",true);
 
- } catch(error) {
-
-  unlockedPrivateKeys = null;
-
-  showStatus(
-   "رمز اشتباه است یا اطلاعات ذخیره‌شده معتبر نیست."
-  );
+ }catch(e){
+  privateKey=null;
+  status("identityStatus","رمز اشتباه است یا اطلاعات ذخیره‌شده معتبر نیست.");
  }
 }
 
-async function displayIdentity(publicData) {
-
- const card = {
-  format:"PHANTOM2-WEB-CARD",
-  ...publicData
- };
-
- const cardText =
-  "PHANTOM2-WEB-CARD:"+
-  base64url(
-   encoder.encode(JSON.stringify(card))
-  );
-
- $("fingerprint").textContent =
-  await fingerprintOf(publicData);
-
- $("publicCard").value = cardText;
-
- $("identityResult").hidden = false;
+function showIdentity(publicJwk){
+ $("publicCard").value=makeCard(publicJwk);
+ $("identityBox").hidden=false;
 }
 
-async function previewContact() {
+async function encryptMessage(){
+ try{
+  $("encryptedResult").hidden=true;
 
- try {
+  if(!crypto.subtle)
+   throw new Error("Web Crypto در دسترس نیست.");
 
-  const cardText = $("contactCard").value.trim();
-  const prefix = "PHANTOM2-WEB-CARD:";
+  const plain=$("plainText").value;
+  const cardText=$("recipientCard").value.trim();
 
-  if(!cardText.startsWith(prefix))
-   throw new Error("قالب کارت معتبر نیست.");
+  if(!plain)
+   throw new Error("متن پیام را وارد کن.");
 
-  const bytes = decodeBase64Url(
-   cardText.slice(prefix.length)
+  if(enc.encode(plain).length>100000)
+   throw new Error("متن پیام بیش از حد بزرگ است.");
+
+  if(!cardText)
+   throw new Error("کارت عمومی دریافت‌کننده را وارد کن.");
+
+  status("encryptStatus","در حال رمزگذاری...");
+
+  const recipientKey=await readCard(cardText);
+
+  const aesKey=await crypto.subtle.generateKey(
+   {name:"AES-GCM",length:256},
+   true,
+   ["encrypt","decrypt"]
   );
 
-  if(bytes.length>20000)
-   throw new Error("کارت بیش از حد بزرگ است.");
+  const iv=crypto.getRandomValues(new Uint8Array(12));
 
-  const card = JSON.parse(
-   new TextDecoder().decode(bytes)
+  const ciphertext=await crypto.subtle.encrypt(
+   {
+    name:"AES-GCM",
+    iv,
+    additionalData:MESSAGE_AAD
+   },
+   aesKey,
+   enc.encode(plain)
+  );
+
+  const rawAesKey=await crypto.subtle.exportKey(
+   "raw",aesKey
+  );
+
+  const wrappedKey=await crypto.subtle.encrypt(
+   {name:"RSA-OAEP"},
+   recipientKey,
+   rawAesKey
+  );
+
+  const packageData={
+   version:1,
+   algorithm:"RSA-OAEP-3072+AES-256-GCM",
+   iv:toB64Url(iv),
+   key:toB64Url(new Uint8Array(wrappedKey)),
+   data:toB64Url(new Uint8Array(ciphertext))
+  };
+
+  const output="PHANTOM3:"+
+   toB64Url(enc.encode(JSON.stringify(packageData)));
+
+  $("cipherOutput").value=output;
+  $("encryptedResult").hidden=false;
+
+  status("encryptStatus","رمزگذاری با موفقیت انجام شد.",true);
+
+ }catch(e){
+  status("encryptStatus",e.message||"رمزگذاری ناموفق بود.");
+ }
+}
+
+async function decryptMessage(){
+ try{
+  $("decryptedResult").hidden=true;
+
+  if(!privateKey)
+   throw new Error("ابتدا هویت خودت را باز کن.");
+
+  const input=$("cipherInput").value.trim();
+  const prefix="PHANTOM3:";
+
+  if(!input.startsWith(prefix))
+   throw new Error("قالب پیام رمزگذاری‌شده معتبر نیست.");
+
+  status("decryptStatus","در حال رمزگشایی...");
+
+  const packageData=JSON.parse(
+   dec.decode(fromB64Url(input.slice(prefix.length)))
   );
 
   if(
-   card.format!=="PHANTOM2-WEB-CARD" ||
-   card.version!==1 ||
-   !card.encryption ||
-   !card.signing
-  ) {
-   throw new Error("اطلاعات کارت ناقص یا نامعتبر است.");
+   packageData.version!==1 ||
+   packageData.algorithm!=="RSA-OAEP-3072+AES-256-GCM" ||
+   !packageData.iv ||
+   !packageData.key ||
+   !packageData.data
+  ){
+   throw new Error("ساختار پیام معتبر نیست.");
   }
 
-  await crypto.subtle.importKey(
-   "jwk",
-   card.encryption,
-   {name:"RSA-OAEP",hash:"SHA-256"},
+  const rawAesKey=await crypto.subtle.decrypt(
+   {name:"RSA-OAEP"},
+   privateKey,
+   fromB64Url(packageData.key)
+  );
+
+  const aesKey=await crypto.subtle.importKey(
+   "raw",
+   rawAesKey,
+   {name:"AES-GCM"},
    false,
-   ["encrypt"]
+   ["decrypt"]
   );
 
-  await crypto.subtle.importKey(
-   "jwk",
-   card.signing,
-   {name:"ECDSA",namedCurve:"P-256"},
-   false,
-   ["verify"]
+  const plainBytes=await crypto.subtle.decrypt(
+   {
+    name:"AES-GCM",
+    iv:fromB64Url(packageData.iv),
+    additionalData:MESSAGE_AAD
+   },
+   aesKey,
+   fromB64Url(packageData.data)
   );
 
-  const publicData = {
-   version:1,
-   encryption:card.encryption,
-   signing:card.signing
-  };
+  $("plainOutput").textContent=dec.decode(plainBytes);
+  $("decryptedResult").hidden=false;
 
-  const fingerprint = await fingerprintOf(publicData);
+  status("decryptStatus","پیام با موفقیت رمزگشایی شد.",true);
 
-  pendingContact = {
-   publicData,
-   fingerprint
-  };
-
-  $("contactFingerprint").textContent = fingerprint;
-  $("verifiedFingerprint").value = "";
-  $("contactPreview").hidden = false;
-
-  $("contactStatus").textContent =
-   "کارت معتبر است؛ اثر انگشت را مستقل تأیید کن.";
-
- } catch(error) {
-
-  pendingContact = null;
-  $("contactPreview").hidden = true;
-
-  $("contactStatus").textContent =
-   error.message || "بررسی کارت ناموفق بود.";
+ }catch(e){
+  status(
+   "decryptStatus",
+   "رمزگشایی انجام نشد؛ پیام ممکن است خراب باشد یا برای کلید دیگری رمزگذاری شده باشد."
+  );
  }
 }
 
-function getContacts() {
-
- try {
-
-  const value = JSON.parse(
-   localStorage.getItem(CONTACT_KEY) || "[]"
-  );
-
-  return Array.isArray(value) ? value : [];
-
- } catch {
-  return [];
+async function copyText(value,statusId){
+ try{
+  await navigator.clipboard.writeText(value);
+  status(statusId,"کپی شد.",true);
+ }catch{
+  status(statusId,"کپی خودکار ممکن نیست؛ متن را دستی انتخاب و کپی کن.");
  }
 }
 
-function saveContact() {
+$("createBtn").addEventListener("click",createIdentity);
+$("unlockBtn").addEventListener("click",unlockIdentity);
+$("encryptBtn").addEventListener("click",encryptMessage);
+$("decryptBtn").addEventListener("click",decryptMessage);
 
- if(!pendingContact) return;
+$("copyCard").addEventListener("click",()=>{
+ copyText($("publicCard").value,"identityStatus");
+});
 
- const typed = $("verifiedFingerprint").value
-  .trim()
-  .replace(/\s+/g," ")
-  .toUpperCase();
+$("copyCipher").addEventListener("click",()=>{
+ copyText($("cipherOutput").value,"encryptStatus");
+});
 
- if(typed!==pendingContact.fingerprint) {
-  $("contactStatus").textContent =
-   "اثر انگشت مطابقت ندارد.";
-  return;
- }
-
- const contacts = getContacts();
-
- if(contacts.some(
-  c=>c.fingerprint===pendingContact.fingerprint
- )) {
-  $("contactStatus").textContent =
-   "این مخاطب قبلاً ذخیره شده است.";
-  return;
- }
-
- try {
-
-  contacts.push(pendingContact);
-
-  localStorage.setItem(
-   CONTACT_KEY,
-   JSON.stringify(contacts)
-  );
-
-  pendingContact = null;
-
-  $("contactCard").value = "";
-  $("contactPreview").hidden = true;
-
-  $("contactStatus").textContent =
-   "مخاطب ذخیره شد.";
-
-  renderContacts();
-
- } catch {
-  $("contactStatus").textContent =
-   "ذخیره مخاطب ناموفق بود.";
- }
-}
-
-function renderContacts() {
-
- const list = $("contactList");
- list.replaceChildren();
-
- getContacts().forEach((contact,index)=>{
-
-  const item = document.createElement("div");
-  item.className = "result";
-
-  const title = document.createElement("strong");
-  title.textContent = "مخاطب "+(index+1);
-
-  const fp = document.createElement("p");
-  fp.textContent = contact.fingerprint;
-
-  item.append(title,fp);
-  list.append(item);
-
- });
-}
-
-$("createBtn").addEventListener(
- "click",createIdentity
-);
-
-$("unlockBtn").addEventListener(
- "click",unlockIdentity
-);
-
-$("copyCard").addEventListener(
- "click",async()=>{
-
-  try {
-
-   await navigator.clipboard.writeText(
-    $("publicCard").value
-   );
-
-   showStatus("کارت عمومی کپی شد.",true);
-
-  } catch {
-
-   $("publicCard").select();
-   showStatus("متن کارت را دستی کپی کن.");
-  }
- }
-);
-
-$("previewContact").addEventListener(
- "click",previewContact
-);
-
-$("saveContact").addEventListener(
- "click",saveContact
-);
+$("copyPlain").addEventListener("click",()=>{
+ copyText($("plainOutput").textContent,"decryptStatus");
+});
 
 document.querySelectorAll("[data-tab]").forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   document.querySelectorAll("[data-tab]").forEach(b=>{
    b.classList.remove("active");
   });
 
   button.classList.add("active");
 
-  document.querySelectorAll(".panel").forEach(panel=>{
-   panel.hidden = panel.id!==button.dataset.tab;
-  });
-
+  $("encrypt").hidden=button.dataset.tab!=="encrypt";
+  $("decrypt").hidden=button.dataset.tab!=="decrypt";
  });
-
 });
 
-try {
-
- if(localStorage.getItem(STORAGE_KEY)) {
-  $("createBox").hidden = true;
-  $("unlockBox").hidden = false;
+try{
+ if(localStorage.getItem(IDENTITY_KEY)){
+  $("createBox").hidden=true;
+  $("unlockBox").hidden=false;
  }
-
-} catch {
- showStatus("ذخیره‌سازی مرورگر در دسترس نیست.");
+}catch{
+ status("identityStatus","ذخیره‌سازی مرورگر در دسترس نیست.");
 }
-
-renderContacts();
-
 </script>
 </body>
 </html>
